@@ -1,9 +1,9 @@
 // The current view as a shareable URL. Every control a viewer can set is in the query string, so a link reproduces
 // the same wall: group, page, the cameras on the wall, pin / size / full view, selection, preview size, CRT and its
-// look, language, sound, sequence (patrol) mode and timing, and the sidebar.
+// look, language, sound, sequence (patrol) mode and timing, and the sidebar (column screens only, see `sidebarColumn`).
 //
 //   ?g=featured&pg=2&wall=215,101,1101&pin=101&pm=wide&full=1&sel=1101&sz=160&crt=trinitron&lang=zh
-//    &patrol=0&seq=page&dwell=30&sound=1&theatre=1
+//    &patrol=0&seq=page&dwell=30&sound=1&sidebar=0
 // Omitted = default: page 1, nothing pinned, console mode, patrol on, rolling, 10s, muted, sidebar shown, news on, CRT curve on, previews autoplay.
 //
 // Cameras are written as channel numbers. A custom group or favourites list is carried as its cameras (`gc`) and
@@ -11,6 +11,14 @@
 import { CHANNEL_BY_KEY, CHANNEL_BY_NUM, GROUP_BY_ID } from "./channels";
 import { PRESETS } from "./crt/presets";
 import type { CustomGroup, PatrolMode, State } from "./store";
+
+/**
+ * The sidebar is a column only on screens wider than 1180px; there `sidebar=0` = hidden (theatre mode). Narrower
+ * screens show it as a drawer that always starts closed, so the parameter is neither written nor applied there.
+ * (Old links' `theatre=1` still reads as `sidebar=0`.)
+ */
+const SIDEBAR_DRAWER = "(max-width: 1180px)";
+const sidebarColumn = () => typeof window !== "undefined" && !window.matchMedia(SIDEBAR_DRAWER).matches;
 
 const nums = (keys: string[]) => keys.map((k) => CHANNEL_BY_KEY.get(k)?.num).filter((n): n is number => n != null).join(",");
 const keysOf = (v: string | null) =>
@@ -48,7 +56,7 @@ export function encodeView(s: State): string {
   if (s.patrolMode !== "rolling") q.set("seq", s.patrolMode);
   if (s.patrolSec !== 10) q.set("dwell", String(s.patrolSec));
   if (!s.muted) q.set("sound", "1");
-  if (s.theater) q.set("theatre", "1");
+  if (s.theater && sidebarColumn()) q.set("sidebar", "0");
   if (!s.news) q.set("news", "0");
   if (!s.crtCurve) q.set("curve", "0");
   if (!s.autoplay) q.set("autoplay", "0");
@@ -102,7 +110,7 @@ export function applyView(base: State, search: string): { select?: string } {
   const dwell = Number(q.get("dwell") ?? 10);
   if ([5, 10, 15, 30, 60].includes(dwell)) base.patrolSec = dwell;
   base.muted = q.get("sound") !== "1";
-  base.theater = q.get("theatre") === "1";
+  if (sidebarColumn()) base.theater = q.get("sidebar") === "0" || q.get("theatre") === "1";
   base.news = q.get("news") !== "0";
   base.crtCurve = q.get("curve") !== "0";
   base.autoplay = q.get("autoplay") !== "0";
@@ -111,9 +119,17 @@ export function applyView(base: State, search: string): { select?: string } {
 
 let timer: ReturnType<typeof setTimeout> | undefined;
 let last = "";
+let lastState: State | undefined;
+let watching = false;
 /** Keep the address bar in step with the view (replaceState: no history entry per click). */
 export function syncUrl(s: State) {
   if (typeof window === "undefined") return;
+  lastState = s;
+  // Crossing the drawer breakpoint (resize / rotate) adds or drops `sidebar=0`.
+  if (!watching) {
+    watching = true;
+    window.matchMedia(SIDEBAR_DRAWER).addEventListener("change", () => lastState && syncUrl(lastState));
+  }
   clearTimeout(timer);
   timer = setTimeout(() => {
     const qs = encodeView(s);

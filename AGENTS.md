@@ -50,7 +50,8 @@ Astro 7 + React 19 (one `client:only` island), TypeScript strict, deployed to Ve
   `applyView`), kept in step with `replaceState`; a link overrides saved state on load. Cameras are channel numbers;
   a custom group / favourites travel as `gc` + `gn` and are added to the receiver's groups. SHARE copies / shares it.
 - No right sidebar. The selected (or pinned) video's details + map sit at the top of the left sidebar
-  (`components/deck/Sidebar.tsx`), above the channel guide. Theatre mode (`T`) hides the whole sidebar.
+  (`components/deck/Sidebar.tsx`), above the channel guide. Theatre mode (`T`) hides the whole sidebar;
+  in the URL it is `sidebar=0`, written and applied only above 1180px (below, the sidebar is a drawer that starts closed).
 - Camera groups (`buildGroups` in `lib/channels.ts`): feed types, topic groups (`TOPICS`: curated keys + TD-name regex /
   predicate, e.g. Islands Watch, Lantau), and location groups. Weather cameras and located YouTube streams take the
   district/region of the nearest TD camera (`locate`), so location groups mix all feed types. Users can also make
