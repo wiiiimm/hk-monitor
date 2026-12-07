@@ -23,12 +23,10 @@ export const LIVE_STREAMS: LiveStream[] = [
   // Not added (owner disabled embedding, so they can only ever be OFF AIR): K9Z_RrKpQTM Air-Flighting HKIA 3D,
   // NyMO5N6f490 香港天氣台 main weather stream.
   { num: 103, id: "XN-ArdUrqtc", name: "Victoria Harbour, East Kowloon", nameZh: "東九龍維港", channel: "Marcus Wong", lat: 22.3045, lon: 114.2135 },
-  { num: 109, id: "ygC5wni2DMQ", name: "HKIA ATC tracker", nameZh: "香港國際機場 ATC", channel: "VHHH/HKG", lat: 22.308, lon: 113.9185 },
   { num: 112, id: "Z8NTLkEFZjg", name: "Tsim Sha Tsui", nameZh: "尖沙咀", channel: "Brainrolling Workshop", lat: 22.2955, lon: 114.1722 },
   { num: 113, id: "ZbUAX0ZvTZI", name: "Tung Chung, HZMB port & airport", nameZh: "東涌・港珠澳口岸・機場", channel: "RingBoy@介子仔", lat: 22.289, lon: 113.9425 },
   { num: 114, id: "OtreHvXgAoA", name: "Hong Kong cityscape (4K)", nameZh: "香港實時風景 (4K)", channel: "Brainrolling Workshop", lat: 22.293, lon: 114.1694 },
   // Followed channels whose live video id changes: a harbour webcam restarted every so often, and two taxi dashcams.
-  { num: 120, id: "follow-hkairportlivecam", follow: "UCs3H75ak0L_iVLSmXwTORyQ", liveOnly: true, name: "Hong Kong Airport live cam", nameZh: "香港機場直播鏡頭", channel: "Hong Kong Airport Live Cam", lat: 22.308, lon: 113.9185 },
   { num: 119, id: "follow-shunshunlee", follow: "UCAyQys2w6IkGrqkJyHe-4sQ", liveOnly: true, name: "Victoria Harbour East", nameZh: "維多利亞港東面", channel: "劉博 Eric Lau", lat: 22.2905, lon: 114.2055 },
   { num: 117, id: "follow-dicgor", follow: "UCd14rUv839ARn76QULWoUdw", replayMatch: "的士直播|Taxi Live", name: "Taxi cam: DicGor", nameZh: "的士直播：DicGor", channel: "60後吃喝玩樂 DicGor" },
   { num: 121, id: "follow-captainlam", follow: "UCyOlZ-B64TR9uqHkQlrjNZA", replayMatch: "的士直播|Taxi Live", name: "Taxi cam: Captain Lam", nameZh: "的士直播：Captain Lam", channel: "Captain Lam" },

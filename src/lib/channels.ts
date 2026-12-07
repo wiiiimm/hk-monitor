@@ -282,7 +282,6 @@ const FEATURED_HINTS = [
   "#264", // speed map
   "hko:CCE", // Cheung Chau
   "td:Canal Road",
-  "yt:follow-hkairportlivecam",
 ];
 
 function featured(): string[] {
@@ -339,7 +338,7 @@ const TOPICS: { id: string; label: string; labelZh: string; keys: string[]; matc
     id: "airport",
     label: "Airport & HZMB",
     labelZh: "機場及港珠澳大橋",
-    keys: ["yt:ygC5wni2DMQ", "yt:ZbUAX0ZvTZI", "yt:follow-hkairportlivecam"],
+    keys: ["yt:ZbUAX0ZvTZI"],
     match: /HZMB|TM-CLK Tunnel Southern Portal|Tung Wing Road|North Lantau Highway near (Tung Chung|Caribbean Coast|Ying Tung)/,
   },
   // Live dashcams of Hong Kong taxis on shift (followed channels: live when driving, else a recent drive).
